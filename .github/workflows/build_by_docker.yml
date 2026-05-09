@@ -46,7 +46,8 @@ jobs:
       - name: Disable fwcheck
         run: |
           cd pve-kernel
-          sed -i "s/rules fwcheck abicheck/rules abicheck/" debian/rules
+          # sed -i "s/rules fwcheck abicheck/rules abicheck/" debian/rules
+          sed -i "s/debian\/rules fwcheck abicheck/\#debian\/rules fwcheck abicheck/" debian/rules
 
       - name: Extract kernel version
         id: extract_version
